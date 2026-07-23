@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة الأكواد — احترف Java في 20 ساعة</title>
+<meta name="theme-color" content="#12151f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><img src="icons/icon-192.png" alt="شعار التطبيق"> احترف Java</a>
+    <div class="nav-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="lessons.html">الدروس</a>
+      <a href="editor.html">المحرر</a>
+      <a href="library.html" class="active">مكتبة الأكواد</a>
+      <a href="reference.html">المرجع السريع</a>
+    </div>
+    <button class="icon-btn" id="themeToggle" aria-label="تبديل الوضع الليلي">☀️</button>
+  </div>
+</nav>
+
+<header class="section container" style="padding-bottom:10px">
+  <h1 style="font-size:1.9rem">مكتبة الأكواد الجاهزة</h1>
+  <p>أمثلة مصنّفة حسب الموضوع، كل مثال يحتوي وصفاً وكوداً كاملاً والناتج المتوقع. اكتب في الأعلى للبحث.</p>
+  <input type="text" id="searchBox" placeholder="ابحث عن مثال... (مثال: مصفوفة، حلقة، HashMap)"
+    style="width:100%;padding:14px 18px;border-radius:14px;border:1px solid var(--glass-border);background:var(--glass);color:var(--paper);font-family:inherit;margin:16px 0">
+  <div id="categoryFilters" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px"></div>
+</header>
+
+<section class="container" style="padding-bottom:60px">
+  <div id="libraryGrid" class="grid-2"></div>
+</section>
+
+<footer class="footer container">
+  <div class="social-links">
+    <a href="#" target="_blank" rel="noopener">📘 Facebook: مبادئ أولية إعلام آلي</a>
+    <a href="#" target="_blank" rel="noopener">📷 Instagram: @prof.i3lam_ali</a>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/lessons-data.js"></script>
+<script src="js/library-data.js"></script>
+<script src="js/app.js"></script>
+<script>
+let activeCat = "الكل";
+let query = "";
+
+function renderCategories(){
+  const cats = ["الكل", ...new Set(LIBRARY_DATA.map(i => i.cat))];
+  document.getElementById("categoryFilters").innerHTML = cats.map(c =>
+    `<button class="btn btn-sm ${c === activeCat ? 'btn-primary' : 'btn-ghost'}" onclick="setCat('${c}')">${c}</button>`
+  ).join("");
+}
+function setCat(c){ activeCat = c; renderCategories(); renderLibrary(); }
+
+function renderLibrary(){
+  const filtered = LIBRARY_DATA.filter(item => {
+    const matchCat = activeCat === "الكل" || item.cat === activeCat;
+    const matchQuery = !query || (item.title + item.desc + item.code).toLowerCase().includes(query.toLowerCase());
+    return matchCat && matchQuery;
+  });
+  const grid = document.getElementById("libraryGrid");
+  if (!filtered.length){
+    grid.innerHTML = '<p style="grid-column:1/-1;text-align:center">لا توجد نتائج مطابقة لبحثك.</p>';
+    return;
+  }
+  grid.innerHTML = filtered.map(item => `
+    <div class="card glass">
+      <span class="status-pill status-open">${item.cat}</span>
+      <h3 style="margin-top:10px">${item.title}</h3>
+      <p>${item.desc}</p>
+      ${renderCodeBlock("الكود", item.code)}
+      <p style="font-size:.85rem"><b>الناتج المتوقع:</b></p>
+      <pre class="mono" style="background:#0d0f16;padding:10px 14px;border-radius:10px;font-size:.82rem;color:#8fd19e;white-space:pre-wrap">${item.output}</pre>
+    </div>`).join("");
+}
+
+document.getElementById("searchBox").addEventListener("input", (e) => {
+  query = e.target.value;
+  renderLibrary();
+});
+
+renderCategories();
+renderLibrary();
+</script>
+</body>
+</html>

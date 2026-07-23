@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">الدرس — احترف Java في 20 ساعة</title>
+<meta name="theme-color" content="#12151f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><img src="icons/icon-192.png" alt="شعار التطبيق"> احترف Java</a>
+    <div class="nav-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="lessons.html" class="active">الدروس</a>
+      <a href="editor.html">المحرر</a>
+      <a href="library.html">مكتبة الأكواد</a>
+      <a href="reference.html">المرجع السريع</a>
+    </div>
+    <button class="icon-btn" id="themeToggle" aria-label="تبديل الوضع الليلي">☀️</button>
+  </div>
+</nav>
+
+<header class="lesson-header container">
+  <p class="crumb"><a href="lessons.html">الدروس</a> ← <span id="crumbTitle"></span></p>
+  <h1 id="lessonTitle"></h1>
+  <p id="lessonMeta" style="color:var(--paper-dim)"></p>
+
+  <div class="lesson-tabs" id="tabs">
+    <button data-tab="objectives" class="active">🎯 الأهداف</button>
+    <button data-tab="explanation">📖 الشرح</button>
+    <button data-tab="examples">💻 الأمثلة</button>
+    <button data-tab="exercises">✏️ تمارين</button>
+    <button data-tab="quiz">❓ اختبار قصير</button>
+    <button data-tab="summary">📝 ملخص</button>
+  </div>
+</header>
+
+<main class="container" style="padding-bottom:60px">
+  <section id="tab-objectives" class="tab-panel">
+    <div class="card glass">
+      <h3>أهداف الدرس</h3>
+      <ul class="objectives" id="objectivesList"></ul>
+    </div>
+  </section>
+
+  <section id="tab-explanation" class="tab-panel" style="display:none">
+    <div class="card glass" id="explanationBox"></div>
+  </section>
+
+  <section id="tab-examples" class="tab-panel" style="display:none">
+    <div id="examplesBox"></div>
+  </section>
+
+  <section id="tab-exercises" class="tab-panel" style="display:none">
+    <div id="exercisesBox"></div>
+  </section>
+
+  <section id="tab-quiz" class="tab-panel" style="display:none">
+    <div class="card glass" id="quizBox"></div>
+  </section>
+
+  <section id="tab-summary" class="tab-panel" style="display:none">
+    <div class="card glass">
+      <h3>ملخص الدرس</h3>
+      <ul class="summary" id="summaryList"></ul>
+      <div class="hero-actions" style="margin-top:20px">
+        <button class="btn btn-primary" id="completeBtn">أنهيت هذا الدرس ✔</button>
+        <a href="#" class="btn btn-ghost" id="nextBtn">الدرس التالي ←</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer container">
+  <div class="social-links">
+    <a href="#" target="_blank" rel="noopener">📘 Facebook: مبادئ أولية إعلام آلي</a>
+    <a href="#" target="_blank" rel="noopener">📷 Instagram: @prof.i3lam_ali</a>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/lessons-data.js"></script>
+<script src="js/app.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const lessonId = Number(params.get("id")) || 1;
+const lesson = LESSONS_DATA.find(l => l.id === lessonId);
+
+if (!lesson || lessonId > CURRENT_LESSON){
+  document.querySelector("main").innerHTML = '<div class="card glass"><h3>هذا الدرس غير متوفر بعد 🔒</h3><p>عد إلى <a href="lessons.html">قائمة الدروس</a> لاختيار درس مفتوح.</p></div>';
+} else {
+  document.getElementById("pageTitle").textContent = lesson.title + " — احترف Java";
+  document.getElementById("crumbTitle").textContent = lesson.title;
+  document.getElementById("lessonTitle").textContent = `الساعة ${lesson.id}: ${lesson.title}`;
+  document.getElementById("lessonMeta").textContent = `⏱ المدة التقديرية: ${lesson.duration}`;
+
+  document.getElementById("objectivesList").innerHTML = lesson.objectives.map(o => `<li>✅ ${o}</li>`).join("");
+  document.getElementById("explanationBox").innerHTML = "<h3>الشرح</h3>" + lesson.explanation + (lesson.diagram ? `<div class="card glass mono" style="margin-top:14px;background:rgba(255,255,255,0.03)">${lesson.diagram}</div>` : "");
+
+  document.getElementById("examplesBox").innerHTML = lesson.examples.map(ex => `
+    <div class="card glass">
+      ${renderCodeBlock(ex.head, ex.body)}
+    </div>`).join("");
+
+  document.getElementById("exercisesBox").innerHTML = lesson.exercises.map((ex, i) => `
+    <div class="card glass exercise">
+      <h3>تمرين ${i+1}</h3>
+      <p>${ex.q}</p>
+      <details class="solution">
+        <summary>عرض الحل ✓</summary>
+        ${ ex.sol.includes("{") || ex.sol.includes(";") ? renderCodeBlock("الحل المقترح", ex.sol) : `<p style="margin-top:8px">${ex.sol}</p>` }
+      </details>
+    </div>`).join("");
+
+  document.getElementById("quizBox").innerHTML = "<h3>اختبار قصير</h3>" + lesson.quiz.map((q, qi) => `
+    <div class="quiz-q">
+      <p><b>${qi+1}. ${q.q}</b></p>
+      <div class="quiz-opts">
+        ${q.options.map((opt, oi) => `<button class="quiz-opt" onclick="answerQuiz(this, ${qi}, ${oi})">${opt}</button>`).join("")}
+      </div>
+    </div>`).join("");
+
+  document.getElementById("summaryList").innerHTML = lesson.summary.map(s => `<li>🔑 ${s}</li>`).join("");
+
+  const nextId = lesson.id + 1;
+  const nextBtn = document.getElementById("nextBtn");
+  if (nextId <= LESSONS_DATA.length){
+    nextBtn.href = "lesson.html?id=" + nextId;
+  } else {
+    nextBtn.textContent = "أنهيت كل الدروس 🎉";
+    nextBtn.href = "lessons.html";
+  }
+
+  document.getElementById("completeBtn").addEventListener("click", () => {
+    markLessonDone(lesson.id);
+    showToast("أحسنت! تم تسجيل إنجاز هذا الدرس 🎉");
+  });
+}
+
+window.quizAnswers = {};
+function answerQuiz(btn, qIndex, oIndex){
+  const q = lesson.quiz[qIndex];
+  const opts = btn.parentElement.querySelectorAll(".quiz-opt");
+  opts.forEach((o, i) => {
+    o.classList.remove("correct", "wrong");
+    if (i === q.correct) o.classList.add("correct");
+    else if (i === oIndex) o.classList.add("wrong");
+  });
+}
+
+/* التبويبات */
+document.getElementById("tabs").addEventListener("click", (e) => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll(".tab-panel").forEach(p => p.style.display = "none");
+  document.getElementById("tab-" + btn.dataset.tab).style.display = "block";
+});
+</script>
+</body>
+</html>

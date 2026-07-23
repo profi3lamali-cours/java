@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>احترف Java في 20 ساعة — من أول سطر برمجي إلى بناء تطبيقات قوية</title>
+<meta name="description" content="تطبيق تعليمي مجاني لتعلم لغة Java من الصفر حتى المستوى المتوسط خلال 20 ساعة، بالعربية، مع أمثلة جزائرية ومشاريع عملية ومحرر كود تفاعلي.">
+<meta name="theme-color" content="#12151f">
+
+<!-- Open Graph -->
+<meta property="og:title" content="احترف Java في 20 ساعة">
+<meta property="og:description" content="من أول سطر برمجي... إلى بناء تطبيقات قوية بلغة Java.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icons/icon-512.png">
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="احترف Java في 20 ساعة">
+<meta name="twitter:description" content="تعلّم Java من الصفر بالعربية خلال 20 ساعة فقط.">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "احترف Java في 20 ساعة",
+  "description": "دورة مجانية بالعربية لتعلم لغة Java من الصفر حتى المستوى المتوسط.",
+  "provider": { "@type": "Organization", "name": "احترف Java في 20 ساعة" }
+}
+</script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><img src="icons/icon-192.png" alt="شعار التطبيق"> احترف Java</a>
+    <div class="nav-links">
+      <a href="index.html" class="active">الرئيسية</a>
+      <a href="lessons.html">الدروس</a>
+      <a href="editor.html">المحرر</a>
+      <a href="library.html">مكتبة الأكواد</a>
+      <a href="reference.html">المرجع السريع</a>
+    </div>
+    <button class="icon-btn" id="themeToggle" aria-label="تبديل الوضع الليلي">☀️</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">☕ 20 ساعة · مجاني بالكامل · بالعربية</span>
+      <h1>احترف <span>Java</span> في 20 ساعة</h1>
+      <p class="hero-sub">من أول سطر برمجي... إلى بناء تطبيقات قوية بلغة Java. رحلة تعليمية متكاملة موجهة للمبتدئين، بأمثلة من الواقع الجزائري، دون الحاجة لأي خلفية برمجية سابقة.</p>
+      <div class="hero-actions">
+        <a href="lessons.html" class="btn btn-primary">ابدأ التعلم →</a>
+        <a href="editor.html" class="btn btn-ghost">جرّب المحرر مباشرة</a>
+      </div>
+    </div>
+
+    <div class="cup-wrap">
+      <div class="cup">
+        <svg viewBox="0 0 200 220" fill="none">
+          <g class="steam">
+            <path d="M70 40 Q65 25 75 15 Q85 5 78 -8" stroke="#6d9bff" stroke-width="5" stroke-linecap="round"/>
+            <path d="M100 40 Q95 25 105 15 Q115 5 108 -8" stroke="#ed7d31" stroke-width="5" stroke-linecap="round"/>
+            <path d="M130 40 Q125 25 135 15 Q145 5 138 -8" stroke="#6d9bff" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <g class="brew">
+            <rect x="35" y="60" width="130" height="120" rx="14" fill="#ed7d31"/>
+            <rect x="35" y="60" width="130" height="26" rx="14" fill="#ffa564"/>
+          </g>
+          <path d="M165 90 q35 0 35 35 q0 35 -35 35" stroke="#ed7d31" stroke-width="12" fill="none"/>
+          <rect x="20" y="185" width="160" height="16" rx="8" fill="#3a3f4b"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="container stats">
+    <div class="stat glass"><b>20</b><span>ساعة تعليمية</span></div>
+    <div class="stat glass"><b>10+</b><span>مشاريع عملية</span></div>
+    <div class="stat glass"><b>0 دج</b><span>التكلفة</span></div>
+    <div class="stat glass"><b>PWA</b><span>يعمل بدون إنترنت</span></div>
+  </div>
+</header>
+
+<section class="section container">
+  <div class="section-head">
+    <h2>ماذا ستتعلّم؟</h2>
+    <p>مسار متدرّج يبدأ من الصفر وينتهي بمشروع متكامل لإدارة مدرسة.</p>
+  </div>
+  <div class="grid-2">
+    <div class="card glass">
+      <h3>🧱 الأساسيات</h3>
+      <p>المتغيرات، أنواع البيانات، الشروط، الحلقات، الدوال، والمصفوفات — كل هذا بأمثلة من الحياة اليومية بمدن جزائرية حقيقية.</p>
+    </div>
+    <div class="card glass">
+      <h3>🏗️ البرمجة الكائنية</h3>
+      <p>الكلاسات، الكائنات، الوراثة، والتعددية الشكلية — المفاهيم التي ستحتاجها لاحقاً لتعلّم تطوير تطبيقات أندرويد.</p>
+    </div>
+    <div class="card glass">
+      <h3>🛠️ مشاريع حقيقية</h3>
+      <p>آلة حاسبة، نظام إدارة مكتبة، إدارة حسابات بنكية، لعبة تخمين الأرقام، وصولاً لمشروع نهائي: نظام إدارة مدرسة متكامل.</p>
+    </div>
+    <div class="card glass">
+      <h3>💻 محرر تفاعلي</h3>
+      <p>محرر Java مدمج داخل التطبيق مع تلوين الكود، ومحاكاة للمخرجات، وشرح للأخطاء الشائعة فور حدوثها.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer container">
+  <p>تابعنا لمزيد من الدروس والتحديثات</p>
+  <div class="social-links">
+    <a href="#" target="_blank" rel="noopener">📘 Facebook: مبادئ أولية إعلام آلي</a>
+    <a href="#" target="_blank" rel="noopener">📷 Instagram: @prof.i3lam_ali</a>
+  </div>
+  <p style="font-size:.8rem">© 2026 احترف Java في 20 ساعة — جميع الحقوق محفوظة</p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/lessons-data.js"></script>
+<script src="js/app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js'));
+}
+</script>
+</body>
+</html>

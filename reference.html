@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المرجع السريع — احترف Java في 20 ساعة</title>
+<meta name="theme-color" content="#12151f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><img src="icons/icon-192.png" alt="شعار التطبيق"> احترف Java</a>
+    <div class="nav-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="lessons.html">الدروس</a>
+      <a href="editor.html">المحرر</a>
+      <a href="library.html">مكتبة الأكواد</a>
+      <a href="reference.html" class="active">المرجع السريع</a>
+    </div>
+    <button class="icon-btn" id="themeToggle" aria-label="تبديل الوضع الليلي">☀️</button>
+  </div>
+</nav>
+
+<header class="section container" style="padding-bottom:0">
+  <h1 style="font-size:1.9rem">المرجع السريع</h1>
+  <p>كل ما تحتاج تذكّره بسرعة أثناء كتابة كودك.</p>
+</header>
+
+<section class="section container">
+  <div class="card glass">
+    <h3>🔑 الكلمات المحجوزة الأكثر استعمالاً</h3>
+    <div class="grid-2">
+      <ul>
+        <li><code class="mono">class</code> — تعريف كلاس جديد</li>
+        <li><code class="mono">public / private</code> — مستوى الوصول</li>
+        <li><code class="mono">static</code> — عنصر يخص الكلاس لا الكائن</li>
+        <li><code class="mono">void</code> — دالة لا تُرجع قيمة</li>
+        <li><code class="mono">new</code> — إنشاء كائن جديد</li>
+      </ul>
+      <ul>
+        <li><code class="mono">if / else</code> — الشروط</li>
+        <li><code class="mono">for / while</code> — الحلقات</li>
+        <li><code class="mono">return</code> — إرجاع قيمة من دالة</li>
+        <li><code class="mono">extends</code> — الوراثة بين الكلاسات</li>
+        <li><code class="mono">try / catch / finally</code> — معالجة الأخطاء</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card glass">
+    <h3>📦 أنواع البيانات الأساسية</h3>
+    <div class="grid-2">
+      <ul>
+        <li><b>int</b>: أعداد صحيحة (مثال: 25)</li>
+        <li><b>double</b>: أعداد عشرية (مثال: 1250.75)</li>
+        <li><b>boolean</b>: صح أو خطأ (true/false)</li>
+      </ul>
+      <ul>
+        <li><b>char</b>: حرف واحد فقط (مثال: 'س')</li>
+        <li><b>String</b>: نص كامل (مثال: "وهران")</li>
+        <li><b>long</b>: أعداد صحيحة كبيرة جداً</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card glass">
+    <h3>➕ المعاملات (Operators)</h3>
+    <div class="grid-2">
+      <ul>
+        <li><b>+ - * / %</b>: العمليات الحسابية</li>
+        <li><b>== != &gt; &lt; &gt;= &lt;=</b>: المقارنة</li>
+      </ul>
+      <ul>
+        <li><b>&& || !</b>: العمليات المنطقية</li>
+        <li><b>+=  -=  *=  /=</b>: اختصار التحديث</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card glass">
+    <h3>⚠️ أخطاء شائعة وحلولها</h3>
+    <ul>
+      <li><b>نسيان الفاصلة المنقوطة ;</b> → تأكد أن كل سطر تنفيذي ينتهي بـ ;</li>
+      <li><b>عدم تطابق اسم الملف مع اسم الكلاس العام</b> → اسم الملف يجب أن يطابق تماماً اسم الـ public class</li>
+      <li><b>NullPointerException</b> → محاولة استعمال متغير من نوع كائن لم تتم تهيئته بـ new بعد</li>
+      <li><b>ArrayIndexOutOfBoundsException</b> → محاولة الوصول لعنصر خارج حدود المصفوفة (تذكّر أن الفهرسة تبدأ من 0)</li>
+      <li><b>أقواس غير متوازنة { }</b> → تحقق من أن كل قوس فتح له قوس غلق مقابل</li>
+    </ul>
+  </div>
+
+  <div class="card glass">
+    <h3>✨ نصائح لكتابة كود احترافي</h3>
+    <ul>
+      <li>اختر أسماء متغيرات ودوال واضحة تشرح نفسها بنفسها.</li>
+      <li>قسّم البرنامج إلى دوال صغيرة بدل دالة main ضخمة.</li>
+      <li>لا تكرر نفس الكود مرتين — حوّله إلى دالة قابلة لإعادة الاستعمال.</li>
+      <li>اختبر برنامجك بحالات حديّة (مثل: قائمة فارغة، رقم سالب، نص فارغ).</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="footer container">
+  <div class="social-links">
+    <a href="#" target="_blank" rel="noopener">📘 Facebook: مبادئ أولية إعلام آلي</a>
+    <a href="#" target="_blank" rel="noopener">📷 Instagram: @prof.i3lam_ali</a>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
